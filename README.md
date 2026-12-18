@@ -50,11 +50,11 @@ npm install express mysql cors express-session bcrypt
 Then:
 
 1. Create a MySQL database named `living_links` with the `users`, `enquiries` and `properties` tables the queries in `server.js` expect. No SQL schema file is included, so the tables need to be created to match those queries.
-2. Update the database connection and session secret in `server.js` for your machine. The values currently in the file are hard-coded for local development — change them, and do not reuse them anywhere real. The server also creates a default admin account on startup; change or remove that before deploying anywhere.
+2. Copy `Backend/.env.example` to `Backend/.env` and fill in your database credentials and a session secret. No credentials are stored in the source code, and an admin account is only created on startup if you set `ADMIN_PASSWORD`.
 3. Start the server:
 
 ```bash
-node server.js
+node --env-file=.env server.js
 ```
 
 4. Open `http://localhost:3000`.
