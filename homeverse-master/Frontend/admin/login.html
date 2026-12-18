@@ -79,13 +79,14 @@
         <div id="errorMessage" class="error-message"></div>
     </div>
 
-    <script>
+    <script src="../js/config.js"></script>
+<script>
         document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const errorMessage = document.getElementById('errorMessage');
             
             try {
-                const response = await fetch('http://localhost:3000/admin/login', {
+                const response = await fetch(`${window.API_BASE_URL}/admin/login`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'

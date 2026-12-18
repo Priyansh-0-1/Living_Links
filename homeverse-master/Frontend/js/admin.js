@@ -1,6 +1,6 @@
 async function viewEnquiry(id) {
     try {
-        const response = await fetch(`http://localhost:3000/admin/enquiry/${id}`, {
+        const response = await fetch(`${window.API_BASE_URL}/admin/enquiry/${id}`, {
             credentials: 'include'
         });
         const data = await response.json();
@@ -15,7 +15,7 @@ async function deleteEnquiry(id) {
     if (!confirm('Are you sure you want to delete this enquiry?')) return;
     
     try {
-        const response = await fetch(`http://localhost:3000/admin/enquiry/${id}`, {
+        const response = await fetch(`${window.API_BASE_URL}/admin/enquiry/${id}`, {
             method: 'DELETE',
             credentials: 'include'
         });
@@ -35,7 +35,7 @@ async function deleteUser(id) {
     if (!confirm('Are you sure you want to delete this user?')) return;
     
     try {
-        const response = await fetch(`http://localhost:3000/admin/user/${id}`, {
+        const response = await fetch(`${window.API_BASE_URL}/admin/user/${id}`, {
             method: 'DELETE',
             credentials: 'include'
         });
@@ -55,7 +55,7 @@ async function deleteProperty(id) {
     if (!confirm('Are you sure you want to delete this property?')) return;
     
     try {
-        const response = await fetch(`http://localhost:3000/admin/property/${id}`, {
+        const response = await fetch(`${window.API_BASE_URL}/admin/property/${id}`, {
             method: 'DELETE',
             credentials: 'include'
         });

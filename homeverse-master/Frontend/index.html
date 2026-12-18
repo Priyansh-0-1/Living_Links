@@ -6,7 +6,8 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Living Links -Your Connection to Properties</title>
-  <!-- <script>
+  <!-- <script src="js/config.js"></script>
+<script>
     window.addEventListener('DOMContentLoaded', () => {
       const loginBtn = document.querySelector('.header-top-btn[href="login.html"]'); // your login button
     
@@ -1814,7 +1815,7 @@ function updateLoginButton() {
 async function handleLogout(e) {
     e.preventDefault();
     try {
-        const response = await fetch('http://localhost:3000/logout', {
+        const response = await fetch(`${window.API_BASE_URL}/logout`, {
             method: 'POST',
             credentials: 'include'
         });
@@ -1838,7 +1839,7 @@ document.addEventListener('DOMContentLoaded', () => {
     updateLoginButton();
     
     // Also check session status from server
-    fetch('http://localhost:3000/check-session', {
+    fetch(`${window.API_BASE_URL}/check-session`, {
         credentials: 'include'
     })
     .then(response => response.json())

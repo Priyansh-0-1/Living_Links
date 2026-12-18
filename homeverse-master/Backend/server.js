@@ -23,7 +23,7 @@ app.use(session({
 
 // Middleware
 app.use(cors({
-    origin: 'http://localhost:3000',
+    origin: process.env.CLIENT_ORIGIN || true, // set CLIENT_ORIGIN in .env to restrict
     credentials: true // Important for sessions
 }));
 app.use(express.json());

@@ -64,3 +64,10 @@ node --env-file=.env server.js
 Built by Priyansh Liya with Ravi Patel, Het Patel and Meet — see the author pages in `homeverse-master/Frontend/authors/`.
 
 Priyansh Liya — [Priyansh-0-1](https://github.com/Priyansh-0-1)
+
+## ⚙️ Frontend configuration
+API and Google Maps settings live in one place: `homeverse-master/Frontend/js/config.js`.
+Leave `API_BASE_URL` empty when the frontend is served by the Express server (default);
+set it only if the API is hosted separately. Paste a Google Maps API key into
+`GOOGLE_MAPS_API_KEY` to enable the Neighborhood Explorer street view — without a key
+the page shows a notice instead of a broken map.

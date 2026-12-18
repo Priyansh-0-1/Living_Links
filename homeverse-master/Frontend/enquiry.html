@@ -107,7 +107,8 @@
 </head>
 <body>
   <script src="js/auth.js"></script>
-  <script>
+  <script src="js/config.js"></script>
+<script>
     document.addEventListener('DOMContentLoaded', function() {
         if (!checkAuth('enquiry.html')) {
             return;
@@ -160,7 +161,7 @@
                 }
 
                 // Send the data to the server
-                const response = await fetch('http://localhost:3000/submit-enquiry', {
+                const response = await fetch(`${window.API_BASE_URL}/submit-enquiry`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'

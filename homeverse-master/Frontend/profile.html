@@ -202,7 +202,8 @@
         </div>
     </div>
 
-    <script>
+    <script src="js/config.js"></script>
+<script>
        
         // Check authentication
         document.addEventListener('DOMContentLoaded', async () => {
@@ -233,7 +234,7 @@
 
         async function loadUserProfile() {
             try {
-                const response = await fetch('http://localhost:3000/user/profile', {
+                const response = await fetch(`${window.API_BASE_URL}/user/profile`, {
                     credentials: 'include'
                 });
                 const data = await response.json();
@@ -272,7 +273,7 @@
 
         async function loadUserListings() {
             try {
-                const response = await fetch('http://localhost:3000/user/listings', {
+                const response = await fetch(`${window.API_BASE_URL}/user/listings`, {
                     credentials: 'include'
                 });
                 const data = await response.json();
@@ -297,7 +298,7 @@
 
         async function loadUserEnquiries() {
             try {
-                const response = await fetch('http://localhost:3000/user/enquiries', {
+                const response = await fetch(`${window.API_BASE_URL}/user/enquiries`, {
                     credentials: 'include'
                 });
                 const data = await response.json();
@@ -325,7 +326,7 @@
             const newUsername = document.getElementById('fullName').value;
             
             try {
-                const response = await fetch('http://localhost:3000/user/update-profile', {
+                const response = await fetch(`${window.API_BASE_URL}/user/update-profile`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'
@@ -356,7 +357,7 @@
 
         async function handleLogout() {
             try {
-                const response = await fetch('http://localhost:3000/logout', {
+                const response = await fetch(`${window.API_BASE_URL}/logout`, {
                     method: 'POST',
                     credentials: 'include'
                 });

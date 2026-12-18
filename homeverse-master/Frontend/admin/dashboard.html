@@ -208,11 +208,12 @@
         </div>
     </div>
 
-    <script>
+    <script src="../js/config.js"></script>
+<script>
         // Check admin authentication
         document.addEventListener('DOMContentLoaded', async () => {
             try {
-                const response = await fetch('http://localhost:3000/check-admin', {
+                const response = await fetch(`${window.API_BASE_URL}/check-admin`, {
                     credentials: 'include'
                 });
                 const data = await response.json();
@@ -248,7 +249,7 @@
 
         async function loadDashboardData() {
             try {
-                const response = await fetch('http://localhost:3000/admin/stats', {
+                const response = await fetch(`${window.API_BASE_URL}/admin/stats`, {
                     credentials: 'include'
                 });
                 const data = await response.json();
@@ -269,7 +270,7 @@
             contentDiv.innerHTML = '<div style="text-align: center; padding: 20px;">Loading...</div>';
 
             try {
-                const response = await fetch(`http://localhost:3000/admin/${page}`, {
+                const response = await fetch(`${window.API_BASE_URL}/admin/${page}`, {
                     credentials: 'include'
                 });
 
@@ -311,7 +312,7 @@
 
         async function handleLogout() {
             try {
-                await fetch('http://localhost:3000/logout', {
+                await fetch(`${window.API_BASE_URL}/logout`, {
                     method: 'POST',
                     credentials: 'include'
                 });

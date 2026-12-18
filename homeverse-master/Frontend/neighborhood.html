@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="shortcut icon" href="/assets/images/nei.jpg" type="image/svg+xml">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
-  <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&libraries=places"></script>
+  <script src="js/config.js"></script>
   <style>
     body {
       background: #f5f6fa;
@@ -226,11 +226,28 @@
         );
     }
 
-    // Initialize when page loads
-    google.maps.event.addDomListener(window, 'onload', initStreetView());
+    // Load Google Maps only when a key is configured (js/config.js);
+    // otherwise show a friendly notice instead of a broken map.
+    function showMapsNotice() {
+        document.getElementById('streetView').innerHTML =
+            '<p style="padding:2rem;text-align:center;color:#555;">' +
+            'Street view is not configured yet. Add a Google Maps API key ' +
+            'in <code>js/config.js</code> to enable it.</p>';
+    }
+    if (window.GOOGLE_MAPS_API_KEY) {
+        const mapsScript = document.createElement('script');
+        mapsScript.src = 'https://maps.googleapis.com/maps/api/js?key=' +
+            encodeURIComponent(window.GOOGLE_MAPS_API_KEY) + '&libraries=places';
+        mapsScript.onload = initStreetView;
+        mapsScript.onerror = showMapsNotice;
+        document.head.appendChild(mapsScript);
+    } else {
+        showMapsNotice();
+    }
 
     // Function to update street view based on address
     async function updateStreetView(address) {
+        if (!window.google || !google.maps) { showMapsNotice(); return; }
         const geocoder = new google.maps.Geocoder();
         
         try {
