@@ -12,7 +12,7 @@ const saltRounds = 10;
 
 // Session middleware configuration
 app.use(session({
-    secret: 'your-secret-key',
+    secret: process.env.SESSION_SECRET || require('crypto').randomBytes(32).toString('hex'),
     resave: false,
     saveUninitialized: false,
     cookie: { 
@@ -39,10 +39,10 @@ app.use('/assets', express.static(path.join(frontendPath, 'assets')));
 
 // MySQL Connection
 const db = mysql.createConnection({
-    host: 'localhost',
-    user: 'root',
-    password: 'root',      // Your MySQL root password
-    database: 'living_links'
+    host: process.env.DB_HOST || 'localhost',
+    user: process.env.DB_USER || 'root',
+    password: process.env.DB_PASSWORD || '',
+    database: process.env.DB_NAME || 'living_links'
   });
   db.connect(err => {
     if (err) {
@@ -73,7 +73,6 @@ app.get('/login.html', (req, res) => {
 // Single login endpoint
 app.post('/login', async (req, res) => {
     const { username, password } = req.body;
-    console.log('Login attempt:', { username, password }); // Debug log
 
     const query = 'SELECT * FROM users WHERE username = ? OR email = ?';
     db.query(query, [username, username], async (err, results) => {
@@ -165,10 +164,6 @@ app.get('/', (req, res) => {
     console.log('Trying to serve:', indexPath); // Debug log
     res.sendFile(indexPath);
 });
-app.post('/login', (req, res) => {
-    res.sendFile(path.join(frontendPath, "../Fronted/login.html"));
-});
-
 app.post('/neighborhood', (req, res) => {
     res.sendFile(path.join(__dirname, "../Frontend/neighborhood.html"));
 });
@@ -180,18 +175,6 @@ app.post('/addlisting', (req, res) => {
 });
 
 app.use(express.static(path.join(__dirname, '../Frontend')));
-// Login API
-app.post('/login', (req, res) => {
-    const { username, password } = req.body;
-
-    // Simple static login check
-    if (username === 'admin' && password === 'password') {
-        res.send('Login Successful');
-    } else {
-        res.status(401).send('Invalid Username or Password');
-    }
-});
-
 // Add this registration endpoint after your login endpoint
 app.post('/register', async (req, res) => {
     const { username, email, password } = req.body;
@@ -324,7 +307,7 @@ app.get('/get-enquiries', checkAuth, (req, res) => {
 
 // Admin middleware
 const checkAdmin = (req, res, next) => {
-    if (!req.session.userId && !req.session.isAdmin) {
+    if (!req.session.userId || !req.session.isAdmin) {
         return res.status(401).json({
             success: false,
             message: 'Admin access required'
@@ -452,10 +435,14 @@ app.post('/admin/login', async (req, res) => {
 
 // Add this function to create admin user
 async function createAdminUser() {
+    if (!process.env.ADMIN_PASSWORD) {
+        console.log('ADMIN_PASSWORD not set; skipping default admin creation.');
+        return;
+    }
     const adminUser = {
-        username: 'admin',
-        email: 'admin@livinglinks.com',
-        password: 'Admin@123', // This is the admin password you'll use to login
+        username: process.env.ADMIN_USERNAME || 'admin',
+        email: process.env.ADMIN_EMAIL || 'admin@livinglinks.com',
+        password: process.env.ADMIN_PASSWORD,
         is_admin: true
     };
 
