@@ -1,74 +1,66 @@
-🚀 **Living Links Static Website**
+# Living Links
 
-**Tagline:** "Connecting People, Properties, and Opportunities"
+A real-estate web application for browsing properties and sending enquiries, with user accounts and an admin area. The front end is a set of HTML pages under `homeverse-master/Frontend`, served by a Node.js/Express back end that talks to a MySQL database.
 
-**Description:**
-Living Links is a modern, responsive static website designed to showcase properties, provide property listing services, and facilitate user engagement. The website is built using HTML, CSS, and JavaScript, with a focus on user experience, accessibility, and performance. Our goal is to create a seamless user journey, allowing users to find, list, and manage their properties with ease.
+## Features
 
-**Features:**
+- Property pages (`property-1.html` to `property-5.html`) and a neighbourhood page
+- Add-listing and enquiry pages
+- User registration and login with bcrypt-hashed passwords and sessions
+- Enquiry submission for logged-in users
+- Admin login, with admin pages for the dashboard, users and enquiries
+- User profile endpoint
 
-1. 🏠 Property Listing: Users can create and manage their property listings, including photos, descriptions, and details.
-2. 🔒 User Management: Users can create and manage their accounts, including profile information, login credentials, and property listings.
-3. 📱 Responsive Design: The website is optimized for various devices and screen sizes, ensuring a consistent user experience across platforms.
-4. 📊 Search and Filtering: Users can search and filter properties by location, type, price, and other criteria.
-5. 💬 Enquiry and Feedback: Users can submit enquiries and provide feedback on properties, facilitating communication between buyers and sellers.
-6. 📈 Analytics and Insights: The website provides analytics and insights on property views, enquiries, and sales, helping users make informed decisions.
-7. 🛠️ Customizable Templates: Property listings and pages can be customized using our template engine, allowing users to personalize their content.
-8. 💻 Integration with Third-Party Services: The website integrates with popular third-party services, such as payment gateways and social media platforms.
-9. 🔒 Security and Backup: The website is designed with security and backup in mind, ensuring the integrity and availability of user data.
-10. 📊 Performance Optimization: The website is optimized for performance, reducing loading times and improving overall user experience.
+## Built with
 
-**Tech Stack Table:**
+- HTML, CSS and vanilla JavaScript (front end)
+- Node.js with Express, `express-session` and CORS (back end)
+- MySQL for users, enquiries and properties
+- bcrypt for password hashing
 
-| Component | Technology |
-| --- | --- |
-| Frontend | HTML, CSS, JavaScript, React |
-| Backend | None (static website) |
-| Tools | Gulp, Webpack, Babel, ESLint |
+## Project structure
 
-**Project Structure:**
-The project structure is designed to be modular and easy to maintain. The main folders are:
+```text
+Living_Links/
+└── homeverse-master/
+    ├── Backend/
+    │   └── server.js        Express server and API routes
+    ├── Frontend/
+    │   ├── index.html       Home page
+    │   ├── login.html, profile.html
+    │   ├── addlisting.html, enquiry.html, neighborhood.html
+    │   ├── property-1.html … property-5.html
+    │   ├── admin/           Admin dashboard, users, enquiries and login pages
+    │   ├── authors/         Author pages
+    │   ├── css/
+    │   └── js/              auth.js, admin.js, properties.js, main.js
+    └── assets/
+```
 
-* `assets`: contains images, fonts, and other static assets
-* `css`: contains CSS files, including global styles and component-specific styles
-* `html`: contains HTML files for the website, including templates and pages
-* `js`: contains JavaScript files, including script files and libraries
-* `node_modules`: contains dependencies installed using npm or yarn
-* `public`: contains publicly accessible files, such as index.html
-* `src`: contains source files, including code and assets
+## Setup and run
 
-**How to Run:**
+There is no `package.json` in this repository, so install the back-end dependencies by name:
 
-1. Clone the repository and navigate to the project directory
-2. Install dependencies using npm or yarn
-3. Run `gulp build` to compile and minify CSS and JavaScript files
-4. Run `gulp serve` to start the development server
-5. Open `http://localhost:3000` in a web browser to access the website
+```bash
+cd homeverse-master/Backend
+npm init -y
+npm install express mysql cors express-session bcrypt
+```
 
-**Testing Instructions:**
-To test the website, follow these steps:
+Then:
 
-1. Clone the repository and navigate to the project directory
-2. Install dependencies using npm or yarn
-3. Run `gulp test` to run unit tests and integration tests
-4. Review test results and debug any issues that arise
+1. Create a MySQL database named `living_links` with the `users`, `enquiries` and `properties` tables the queries in `server.js` expect. No SQL schema file is included, so the tables need to be created to match those queries.
+2. Update the database connection and session secret in `server.js` for your machine. The values currently in the file are hard-coded for local development — change them, and do not reuse them anywhere real. The server also creates a default admin account on startup; change or remove that before deploying anywhere.
+3. Start the server:
 
-**Screenshots:**
+```bash
+node server.js
+```
 
-* [Add Listing](addlisting.html)
-* [Property Details](property-5.html)
-* [Enquiry Form](enquiries.html)
-* [Login Page](login.html)
-* [Dashboard](dashboard.html)
+4. Open `http://localhost:3000`.
 
-**API Reference:**
-The website does not have an API, as it is a static website. However, if you need to integrate with external services or create custom integrations, please feel free to reach out to us.
+## Authors
 
-**Author:**
-Ravi Patel and Het Patel
+Built by Priyansh Liya with Ravi Patel, Het Patel and Meet — see the author pages in `homeverse-master/Frontend/authors/`.
 
-**License:**
-MIT License
-
-📝 **Contributing:**
-We welcome contributions to the project. If you'd like to contribute, please fork the repository, create a branch, and submit a pull request.
+Priyansh Liya — [Priyansh-0-1](https://github.com/Priyansh-0-1)
